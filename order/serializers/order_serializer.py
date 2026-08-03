@@ -1,16 +1,23 @@
 from rest_framework import serializers
 
-from product.models import Product
+from order.models import Order
 from product.serializers.product_serializer import ProductSerializer
 
+
 class OrderSerializer(serializers.ModelSerializer):
-    product = ProductSerializer(required=True, many=True)
+    product = ProductSerializer(read_only=True, many=True)
     total = serializers.SerializerMethodField()
 
     def get_total(self, instance):
-        total = sum([product.price for product in instance.product.all()])
-        return total
+        return sum(
+            product.price or 0
+            for product in instance.product.all()
+        )
 
     class Meta:
-        model = Product
-        fields = ['product', 'total']
+        model = Order
+        fields = [
+            "user",
+            "product",
+            "total",
+        ]
