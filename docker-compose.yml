@@ -12,30 +12,7 @@ services:
       - ./.env
     networks:
       - backend
-    environment:
-      SQL_HOST: db
-    depends_on:
-      db:
-        condition: service_healthy
-  db:
-    image: postgres:14-alpine
-    volumes:
-      - postgres14_data:/var/lib/postgresql/data/
-    environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=secret
-      - POSTGRES_DB=bookstore
-    networks:
-      - backend
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d bookstore"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
 
 networks:
   backend:
     driver: bridge
-
-volumes:
-  postgres14_data:

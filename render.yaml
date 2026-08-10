@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bookstore
+    runtime: docker
+    plan: free
+    healthCheckPath: /health/
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "0"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false

@@ -19,6 +19,6 @@ RUN poetry install --only main --no-root --no-ansi
 
 COPY . .
 
-EXPOSE 8000
+EXPOSE 10000
 
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+CMD ["sh", "-c", "DATABASE_URL=\"${DATABASE_URL_UNPOOLED:-$DATABASE_URL}\" python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn bookstore.wsgi:application --bind 0.0.0.0:${PORT:-10000} --workers ${WEB_CONCURRENCY:-2} --timeout 120"]
